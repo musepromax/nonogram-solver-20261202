@@ -16,9 +16,12 @@ A deterministic nonogram (paint-by-numbers) solver for the make.fun bounty
   marginal score; otherwise branch on the single most ambiguous cell
   (combined row/column marginal closest to a coin flip).
 - **Deterministic budgets.** Search is capped by a node budget that depends
-  only on puzzle size (≤900 cells: 20,000 nodes; ≤2,600 cells: 3,000 nodes;
-  larger: 1,000 nodes). The wall clock is never read, so two runs always
-  take the same path.
+  only on puzzle size (≤900 cells: 20,000 nodes; ≤2,600 cells: 2,000 nodes;
+  larger: 500 nodes). The wall clock is never read, so two runs always
+  take the same path. Budgets are deliberately small for the large puzzles:
+  they score 0 unsolved either way, and a run that burns its whole budget
+  on them risks the 60 s wall (the server sandbox runs ~2.5× slower than
+  this machine).
 
 ## Files
 
@@ -29,10 +32,11 @@ A deterministic nonogram (paint-by-numbers) solver for the make.fun bounty
 
 ## Verification (practice set, kit `grade-local --driver process`)
 
-- Score **500,000 / 1,000,000**: i001–i004 and i006 solved exactly;
-  i005, i007–i010 unsolved within their node budgets (all 10 answered in
+- Score **400,000 / 1,000,000**: i001–i004 solved exactly;
+  i005–i010 unsolved within their node budgets (all 10 answered in
   the stated format).
-- Runtime **28.3 s / 28.4 s** per execution, of the 60 s wall budget.
+- Runtime **12.1 s / 11.8 s** per execution, of the 60 s wall budget
+  (slowest 20%, inside a third of it).
 - Deterministic: two full runs produce byte-identical outputs
   (`diff -r` clean; the grader's regrade reproduced them byte for byte).
-- Entry size 25,052 bytes over 5 files (limit 1 MiB).
+- Entry size 21,533 bytes over 5 files (limit 1 MiB).

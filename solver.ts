@@ -526,7 +526,7 @@ function search(b: Board, budget: number, counter: { nodes: number }): Int8Array
 // Node budget by puzzle size (cells = width * height).
 export function solvePuzzle(p: Puzzle): Int8Array {
   const cells = p.width * p.height;
-  const budget = cells <= 900 ? 20000 : cells <= 2600 ? 3000 : 1000;
+  const budget = cells <= 900 ? 20000 : cells <= 2600 ? 2000 : 500;
   const counter = { nodes: 0 };
   const root = new Board(p);
   const solved = search(root, budget, counter);
